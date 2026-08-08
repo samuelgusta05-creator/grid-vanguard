@@ -1,0 +1,985 @@
+<title>Grid Veículos × Vanguard Digital — Proposta Digital</title>
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-alt:#111317;
+    --card:#16181d;
+    --card-2:#1c1f25;
+    --line:#2a2d33;
+    --ink:#f2f0ec;
+    --ink-dim:#a8adb5;
+    --ink-faint:#6b7078;
+    --accent:#d43c38;
+    --accent-soft:#d43c3833;
+    --accent-ink:#160504;
+    --good:#7fae8e;
+    --radius:2px;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#f3f1ec;
+    --bg-alt:#e9e6df;
+    --card:#ffffff;
+    --card-2:#f6f4ef;
+    --line:#d8d4ca;
+    --ink:#16181d;
+    --ink-dim:#54595f;
+    --ink-faint:#8a8f96;
+    --accent:#b8302c;
+    --accent-soft:#b8302c22;
+    --accent-ink:#fff5f4;
+    --good:#3f7a56;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f3f1ec; --bg-alt:#e9e6df; --card:#ffffff; --card-2:#f6f4ef;
+      --line:#d8d4ca; --ink:#16181d; --ink-dim:#54595f; --ink-faint:#8a8f96;
+      --accent:#b8302c; --accent-soft:#b8302c22; --accent-ink:#fff5f4; --good:#3f7a56;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    line-height:1.5;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink);}
+
+  .disp{
+    font-family:"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",Impact,sans-serif;
+    font-stretch:condensed;
+    text-transform:uppercase;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+    line-height:0.96;
+  }
+  .mono{
+    font-family:"SF Mono","Cascadia Code",Consolas,"Roboto Mono",monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  .eyebrow{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  #nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, background .4s ease;
+  }
+  #nav.scrolled{border-bottom-color:var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;font-size:0.86rem;letter-spacing:0.02em;white-space:nowrap;}
+  .brand b{font-weight:800;}
+  .brand .x{color:var(--accent);font-weight:400;padding:0 2px;}
+  #nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;}
+  #nav a.navlink{font-size:0.82rem;color:var(--ink-dim);text-decoration:none;transition:color .2s;position:relative;}
+  #nav a.navlink:hover{color:var(--ink);}
+  .navcta{
+    font-size:0.8rem;padding:9px 18px;border:1px solid var(--accent);color:var(--accent);
+    text-decoration:none;border-radius:var(--radius);transition:all .2s;white-space:nowrap;
+  }
+  .navcta:hover{background:var(--accent);color:var(--accent-ink);}
+  @media (max-width:900px){#nav ul{display:none;}}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal-l.in{opacity:1;transform:translateX(0);}
+  .reveal-r{opacity:0;transform:translateX(30px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal-r.in{opacity:1;transform:translateX(0);}
+  .stagger.in > *{transition-delay:calc(var(--i,0) * 90ms);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.reveal-l,.reveal-r{opacity:1 !important;transform:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:140px 0 80px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% 10%, var(--accent-soft), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg-alt) 100%);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;}
+  @media (max-width:980px){.hero-grid{grid-template-columns:1fr;}}
+  #hero h1{font-size:clamp(2.4rem,5vw,4.1rem);margin:18px 0 22px;}
+  #hero h1 .hl{color:var(--accent);}
+  #hero p.lead{font-size:1.08rem;color:var(--ink-dim);max-width:46ch;margin:0 0 34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-size:0.92rem;font-weight:600;padding:15px 26px;border-radius:var(--radius);
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 0 var(--accent-soft);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--accent-soft);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink-dim);transform:translateY(-2px);}
+
+  /* hero flow chain */
+  .chain{display:flex;gap:8px;flex-wrap:wrap;margin-top:46px;}
+  .chain span{
+    font-family:"SF Mono",Consolas,monospace;font-size:0.7rem;letter-spacing:.05em;
+    color:var(--ink-faint);padding:7px 12px;border:1px solid var(--line);border-radius:20px;
+    opacity:0;transform:translateY(6px);animation:chainIn .5s ease forwards;
+  }
+  .chain span.arrow{border:none;padding:7px 2px;color:var(--accent);}
+  @keyframes chainIn{to{opacity:1;transform:none;}}
+
+  /* hero visual stack */
+  .hero-visual{position:relative;height:520px;}
+  .hv-card{
+    position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
+    animation:float 7s ease-in-out infinite;
+  }
+  [data-theme="light"] .hv-card, @media (prefers-color-scheme:light){.hv-card{box-shadow:0 30px 60px -25px rgba(20,15,5,.18);}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+  .hv-car{
+    top:0;left:6%;width:78%;padding:18px;
+    background:linear-gradient(160deg,var(--card-2),var(--card));
+    animation:driveIn 1.15s cubic-bezier(.16,.85,.24,1) both, float 7s ease-in-out infinite 1.15s;
+  }
+  @keyframes driveIn{
+    0%{transform:translateX(-160%) rotate(-3deg);opacity:0;}
+    70%{transform:translateX(3%) rotate(.5deg);opacity:1;}
+    100%{transform:translateX(0) rotate(0);opacity:1;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hv-car{animation:none;}
+  }
+  .hv-car svg{width:100%;height:auto;}
+  .hv-car .tag{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.72rem;color:var(--ink-faint);}
+  .hv-car .tag b{color:var(--ink);font-size:1.05rem;font-family:"SF Mono",monospace;}
+
+  .hv-chat{
+    bottom:14%;left:0;width:230px;padding:14px;animation-delay:.6s;
+  }
+  .hv-chat .bubble{background:var(--bg-alt);border-radius:8px;padding:8px 11px;font-size:.76rem;margin-bottom:7px;color:var(--ink-dim);}
+  .hv-chat .bubble.me{background:var(--accent);color:var(--accent-ink);margin-left:24px;}
+  .hv-chat .dot{width:6px;height:6px;border-radius:50%;background:var(--good);display:inline-block;margin-right:6px;}
+
+  .hv-stat{
+    bottom:0;right:2%;width:190px;padding:16px;animation-delay:1.1s;
+  }
+  .hv-stat .num{font-size:1.9rem;font-weight:800;font-family:"SF Mono",monospace;color:var(--accent);}
+  .hv-stat .lbl{font-size:.7rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;}
+  .spark{display:flex;align-items:flex-end;gap:3px;height:30px;margin-top:8px;}
+  .spark i{flex:1;background:var(--accent);opacity:.55;border-radius:1px;transform:scaleY(0);transform-origin:bottom;animation:sparkUp .6s ease forwards;}
+  @keyframes sparkUp{to{transform:scaleY(1);}}
+
+  .hv-ping{
+    top:6%;right:0;width:150px;padding:12px;animation-delay:1.6s;font-size:.72rem;
+  }
+  .hv-ping .row{display:flex;align-items:center;gap:8px;}
+  .ping-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-soft);animation:ping 2s infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 var(--accent-soft);}70%{box-shadow:0 0 0 10px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+
+  /* ---------- GENERIC SECTION ---------- */
+  .section{padding:120px 0;}
+  .section-alt{background:var(--bg-alt);}
+  .kicker{margin-bottom:18px;}
+  h2.title{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:20ch;margin:0 0 20px;}
+  p.desc{color:var(--ink-dim);max-width:60ch;font-size:1.02rem;}
+
+  /* problem cards */
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+  @media (max-width:900px){.problem-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.problem-grid{grid-template-columns:1fr;}}
+  .p-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;
+    transition:border-color .3s, transform .3s;
+  }
+  .p-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+  .p-card .n{font-family:"SF Mono",monospace;font-size:.72rem;color:var(--ink-faint);}
+  .p-card p{margin:12px 0 0;font-size:.95rem;color:var(--ink-dim);}
+  .impact-line{
+    margin-top:56px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-family:"Arial Narrow","Helvetica Neue Condensed",sans-serif;font-stretch:condensed;
+    font-size:clamp(1.3rem,2.6vw,1.9rem);text-transform:uppercase;letter-spacing:-0.005em;
+  }
+  .impact-line .hl{color:var(--accent);}
+
+  /* flow diagram */
+  .flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:60px;justify-content:center;}
+  .flow .node{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;
+    font-size:.82rem;white-space:nowrap;position:relative;transition:border-color .3s,transform .3s;
+  }
+  .flow .node.on{border-color:var(--accent);color:var(--ink);box-shadow:0 0 24px -6px var(--accent-soft);}
+  .flow .seg{width:34px;height:1px;background:var(--line);position:relative;overflow:hidden;flex:0 0 34px;}
+  .flow .seg i{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease;}
+  .flow .seg.on i{transform:scaleX(1);}
+  @media (max-width:900px){.flow{flex-direction:column;}.flow .seg{width:1px;height:24px;flex-basis:24px;}.flow .seg i{transform:scaleY(0);}.flow .seg.on i{transform:scaleY(1);}}
+
+  /* site mockup */
+  .device-row{display:grid;grid-template-columns:1.5fr 0.6fr;gap:40px;align-items:end;margin-top:60px;}
+  @media (max-width:900px){.device-row{grid-template-columns:1fr;}}
+  .laptop{background:var(--card);border:1px solid var(--line);border-radius:12px 12px 4px 4px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.5);}
+  .laptop .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);}
+  .laptop .bar i{width:8px;height:8px;border-radius:50%;background:var(--line);}
+  .laptop .screen{padding:20px;background:var(--bg-alt);}
+  .site-toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .site-toolbar span{font-size:.68rem;padding:6px 10px;border:1px solid var(--line);border-radius:14px;color:var(--ink-faint);}
+  .car-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media (max-width:560px){.car-cards{grid-template-columns:1fr 1fr;}}
+  .car-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;--i:0;}
+  .car-card .thumb{height:56px;border-radius:5px;background:linear-gradient(135deg,var(--card-2),var(--line));margin-bottom:8px;}
+  .car-card b{font-size:.76rem;display:block;}
+  .car-card span{font-size:.66rem;color:var(--ink-faint);}
+  .car-card .price{color:var(--accent);font-family:"SF Mono",monospace;font-size:.74rem;margin-top:4px;display:block;}
+
+  .phone{width:100%;max-width:230px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
+  .phone .ps{background:var(--bg-alt);border-radius:18px;padding:14px 10px;min-height:300px;}
+  .btn-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+  .btn-list span{font-size:.68rem;text-align:center;padding:9px;border:1px solid var(--line);border-radius:20px;color:var(--ink-dim);}
+  .btn-list span.fill{background:var(--accent);color:var(--accent-ink);border:none;}
+
+  /* whatsapp AI */
+  .wa-wrap{display:grid;grid-template-columns:0.75fr 1fr;gap:56px;align-items:center;margin-top:60px;}
+  @media (max-width:900px){.wa-wrap{grid-template-columns:1fr;}}
+  .wa-phone{background:#0d1210;border:1px solid var(--line);border-radius:28px;padding:10px;max-width:300px;margin:0 auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);}
+  .wa-head{display:flex;align-items:center;gap:8px;padding:10px 8px;color:#e9edeb;font-size:.78rem;}
+  .wa-head .av{width:26px;height:26px;border-radius:50%;background:var(--accent);}
+  .wa-body{background:#0b1410;border-radius:14px;padding:12px;min-height:340px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;}
+  .msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:.76rem;opacity:0;transform:translateY(10px);animation:msgIn .5s ease forwards;line-height:1.4;}
+  .msg.in{background:#1c2b22;color:#e9edeb;align-self:flex-start;border-bottom-left-radius:3px;}
+  .msg.out{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:3px;}
+  @keyframes msgIn{to{opacity:1;transform:none;}}
+  .lead-card{background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:22px;}
+  .lead-card .lc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .lead-card .lc-head span{font-size:.68rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;}
+  .lead-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.85rem;}
+  .lead-row:last-of-type{border-bottom:none;}
+  .lead-row span:first-child{color:var(--ink-faint);}
+  .lead-row b{font-weight:600;}
+  .lead-row b.high{color:var(--good);}
+
+  /* recovery */
+  .recover-bank{display:flex;align-items:baseline;gap:16px;margin:56px 0 30px;}
+  .recover-bank .big{font-family:"SF Mono",monospace;font-size:3.2rem;font-weight:700;color:var(--accent);}
+  .filter-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
+  .filter-tags span{font-size:.78rem;padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--ink-dim);transition:.3s;}
+  .filter-tags span.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  .recover-msg{max-width:480px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:16px 20px;font-size:.9rem;color:var(--ink-dim);margin-bottom:40px;}
+  .metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:700px){.metric-row{grid-template-columns:1fr 1fr;}}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;}
+  .metric .arrow-up{color:var(--good);font-size:.75rem;}
+  .metric .num{font-family:"SF Mono",monospace;font-size:1.5rem;font-weight:700;}
+  .metric .lbl{font-size:.72rem;color:var(--ink-faint);margin-top:2px;}
+  .illustrative-note{font-size:.72rem;color:var(--ink-faint);margin-top:18px;font-style:italic;}
+
+  /* form section */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:56px;align-items:start;}
+  @media (max-width:900px){.form-grid{grid-template-columns:1fr;}}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px;}
+  .form-card h4{margin:0 0 18px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  .field{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:.8rem;color:var(--ink-faint);}
+  .field.upload{grid-column:1/-1;border-style:dashed;text-align:center;color:var(--ink-faint);}
+  .result-card{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:26px;position:relative;}
+  .result-card .swap{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0;}
+  .result-card .swap .car{flex:1;text-align:center;padding:16px;border:1px solid var(--line);border-radius:8px;}
+  .result-card .swap .car b{display:block;font-size:.9rem;}
+  .result-card .swap .car span{font-size:.7rem;color:var(--ink-faint);}
+  .result-card .swap .arrow{color:var(--accent);font-size:1.2rem;}
+
+  /* dashboard */
+  .dash{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:56px;box-shadow:0 40px 90px -40px rgba(0,0,0,.5);}
+  .dash-top{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:28px;}
+  @media (max-width:900px){.dash-top{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:560px){.dash-top{grid-template-columns:repeat(2,1fr);}}
+  .kpi{background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;padding:14px;}
+  .kpi .num{font-family:"SF Mono",monospace;font-weight:700;font-size:1.3rem;}
+  .kpi .lbl{font-size:.66rem;color:var(--ink-faint);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;}
+  .dash-mid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;}
+  @media (max-width:900px){.dash-mid{grid-template-columns:1fr;}}
+  .chart-box{background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;padding:18px;}
+  .chart-box h5{margin:0 0 16px;font-size:.75rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:110px;}
+  .bars i{flex:1;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 40%,transparent));border-radius:3px 3px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1);}
+  .bars.on i{transform:scaleY(1);}
+  .rank-list{display:flex;flex-direction:column;gap:10px;}
+  .rank-list .r{display:flex;align-items:center;gap:10px;font-size:.8rem;}
+  .rank-list .r .track{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden;}
+  .rank-list .r .track i{display:block;height:100%;background:var(--accent);width:0;transition:width 1s ease;}
+  .rank-list.on .r .track i{width:var(--w);}
+
+  .funnel{display:flex;flex-direction:column;gap:6px;margin-top:26px;}
+  .f-row{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:14px;}
+  .f-row .track{height:26px;background:var(--bg-alt);border-radius:4px;overflow:hidden;}
+  .f-row .track i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 50%,transparent),var(--accent));width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);}
+  .f-row.on .track i{width:var(--w);}
+  .f-row .lbl{font-size:.78rem;color:var(--ink-dim);}
+  .f-row .val{font-family:"SF Mono",monospace;font-size:.85rem;text-align:right;}
+  .demo-note{font-size:.72rem;color:var(--ink-faint);margin-top:16px;}
+
+  /* origin */
+  .origin-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:center;}
+  @media (max-width:900px){.origin-wrap{grid-template-columns:1fr;}}
+  .donut{width:260px;height:260px;border-radius:50%;margin:0 auto;position:relative;
+    background:conic-gradient(var(--accent) 0 32%, #8a7a5c 32% 54%, #6c7078 54% 70%, #4a4e55 70% 83%, #363940 83% 92%, #26282d 92% 100%);
+    transform:scale(0);transition:transform .8s cubic-bezier(.3,1.4,.4,1);
+  }
+  .donut.on{transform:scale(1);}
+  .donut::after{content:"";position:absolute;inset:22%;background:var(--card);border-radius:50%;}
+  .origin-legend{display:flex;flex-direction:column;gap:4px;}
+  .o-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:8px;cursor:default;transition:background .2s;}
+  .o-item:hover{background:var(--card);}
+  .o-item .left{display:flex;align-items:center;gap:10px;font-size:.85rem;}
+  .o-item .sw{width:10px;height:10px;border-radius:2px;}
+  .o-item .stats{display:flex;gap:16px;font-size:.7rem;color:var(--ink-faint);opacity:0;transition:opacity .2s;font-family:"SF Mono",monospace;}
+  .o-item:hover .stats{opacity:1;}
+
+  /* SEO */
+  .search-mock{max-width:560px;margin:56px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);}
+  .search-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);}
+  .search-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  .search-bar span{font-size:.88rem;color:var(--ink-dim);}
+  .search-bar .cursor{width:1px;height:14px;background:var(--accent);animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .result{padding:16px 18px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;}
+  .result.on{opacity:1;transform:none;}
+  .result.grid-result{border-left:3px solid var(--accent);background:var(--accent-soft);}
+  .result .url{font-size:.7rem;color:var(--good);}
+  .result .rtitle{font-size:.92rem;color:var(--accent);margin:2px 0;}
+  .result .rdesc{font-size:.76rem;color:var(--ink-faint);}
+
+  /* automations */
+  .auto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+  @media (max-width:900px){.auto-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.auto-grid{grid-template-columns:1fr;}}
+  .auto-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .4s,box-shadow .4s;}
+  .auto-card.on{border-color:var(--accent);box-shadow:0 0 30px -8px var(--accent-soft);}
+  .auto-card .trig{font-size:.72rem;color:var(--ink-faint);}
+  .auto-card .arrow-d{color:var(--accent);font-size:.9rem;margin:6px 0;}
+  .auto-card .out{font-size:.9rem;font-weight:600;}
+
+  /* full funnel horizontal */
+  .hfunnel{display:flex;overflow-x:auto;gap:0;margin-top:60px;padding-bottom:10px;}
+  .hfunnel .hf-node{flex:0 0 auto;text-align:center;padding:0 26px;position:relative;opacity:.3;transition:opacity .4s;}
+  .hfunnel .hf-node.on{opacity:1;}
+  .hfunnel .hf-node .dot2{width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--line);margin:0 auto 10px;transition:.4s;}
+  .hfunnel .hf-node.on .dot2{background:var(--accent);border-color:var(--accent);box-shadow:0 0 16px var(--accent-soft);}
+  .hfunnel .hf-node span{font-size:.72rem;color:var(--ink-dim);white-space:nowrap;}
+  .hfunnel .hf-line{flex:0 0 60px;height:2px;background:var(--line);align-self:flex-start;margin-top:6px;position:relative;overflow:hidden;}
+  .hfunnel .hf-line i{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s;}
+  .hfunnel .hf-line.on i{transform:scaleX(1);}
+
+  /* indicators */
+  #indicators{background:#08090a;}
+  [data-theme="light"] #indicators, @media(prefers-color-scheme:light){:root:not([data-theme="dark"]) #indicators{background:#0e0f10;}}
+  #indicators .wrap{color:#f2f0ec;}
+  .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#232527;margin-top:50px;}
+  @media (max-width:800px){.ind-grid{grid-template-columns:1fr 1fr;}}
+  .ind{background:#0e0f10;padding:40px 24px;}
+  .ind .num{font-family:"SF Mono",monospace;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--accent);}
+  .ind .lbl{font-size:.76rem;color:#8b8f94;margin-top:8px;}
+  .conceptual-note{text-align:center;font-size:.72rem;color:#8b8f94;margin-top:24px;font-style:italic;}
+
+  /* vanguard + grid equation */
+  .equation{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:60px;text-align:center;}
+  .eq-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;}
+  .eq-pill{font-family:"Arial Narrow",sans-serif;font-stretch:condensed;text-transform:uppercase;font-weight:800;font-size:1.15rem;padding:16px 26px;border:1px solid var(--line);border-radius:6px;background:var(--card);}
+  .eq-pill.accent{border-color:var(--accent);color:var(--accent);}
+  .eq-sym{font-size:1.4rem;color:var(--ink-faint);}
+  .eq-down{color:var(--accent);font-size:1.2rem;}
+  .eq-stack{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .eq-stack span{font-size:.78rem;padding:9px 16px;border:1px solid var(--line);border-radius:20px;color:var(--ink-dim);}
+  .eq-final{font-size:1.6rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.02em;}
+
+  /* roadmap timeline */
+  .timeline{position:relative;margin-top:60px;padding-left:0;}
+  .tl-item{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);}
+  .tl-item:first-child{border-top:none;}
+  .tl-item .step{font-family:"SF Mono",monospace;font-size:1.6rem;color:var(--accent);font-weight:700;}
+  .tl-item h4{margin:0 0 6px;font-size:1.15rem;}
+  .tl-item p{margin:0;color:var(--ink-dim);font-size:.92rem;max-width:60ch;}
+
+  /* final */
+  #final{
+    padding:150px 0 110px;text-align:center;
+    background:radial-gradient(ellipse 800px 400px at 50% 0%, var(--accent-soft), transparent 65%), var(--bg-alt);
+  }
+  #final h2{font-size:clamp(2rem,4.6vw,3.4rem);max-width:22ch;margin:0 auto 24px;}
+  #final p.lead2{color:var(--ink-dim);max-width:56ch;margin:0 auto 42px;font-size:1.05rem;}
+  .final-brand{margin-top:70px;font-size:.78rem;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase;}
+  .final-tag{margin-top:6px;font-size:.85rem;color:var(--ink-dim);font-style:italic;}
+
+  footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;font-size:.72rem;color:var(--ink-faint);}
+
+  @media (max-width:700px){
+    .section{padding:80px 0;}
+    #hero{padding-top:120px;}
+  }
+</style>
+
+<nav id="nav">
+  <div class="brand"><b>GRID VEÍCULOS</b><span class="x">×</span><span>VANGUARD</span></div>
+  <ul>
+    <li><a class="navlink" href="#hero">Visão</a></li>
+    <li><a class="navlink" href="#solucao">Solução</a></li>
+    <li><a class="navlink" href="#ia">IA</a></li>
+    <li><a class="navlink" href="#automacoes">Automação</a></li>
+    <li><a class="navlink" href="#dashboard">Dashboard</a></li>
+    <li><a class="navlink" href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a class="navcta" href="#final">Falar sobre o projeto</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">VANGUARD DIGITAL × GRID VEÍCULOS</div>
+      <h1 class="disp">Uma nova estrutura digital para transformar <span class="hl">interesse</span> em <span class="hl">venda</span>.</h1>
+      <p class="lead">A Vanguard propõe para a Grid Veículos um ecossistema digital capaz de atrair, atender, qualificar e recuperar oportunidades de venda automaticamente.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#solucao">Conhecer a solução</a>
+        <a class="btn btn-ghost" href="#ia">Ver como funciona</a>
+      </div>
+      <div class="chain" id="heroChain">
+        <span style="animation-delay:.1s">Instagram</span><span class="arrow" style="animation-delay:.2s">→</span>
+        <span style="animation-delay:.3s">Site</span><span class="arrow" style="animation-delay:.4s">→</span>
+        <span style="animation-delay:.5s">WhatsApp</span><span class="arrow" style="animation-delay:.6s">→</span>
+        <span style="animation-delay:.7s">IA</span><span class="arrow" style="animation-delay:.8s">→</span>
+        <span style="animation-delay:.9s">Vendedor</span><span class="arrow" style="animation-delay:1s">→</span>
+        <span style="animation-delay:1.1s">Venda</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card hv-car">
+        <svg viewBox="0 0 300 130" fill="none">
+          <rect x="0" y="0" width="300" height="130" fill="none"/>
+          <path d="M20 95 Q30 55 70 50 L110 50 Q125 30 165 30 L205 50 Q245 50 265 70 L280 78 Q285 90 275 95 L255 95 Q253 108 238 108 Q223 108 221 95 L110 95 Q108 108 93 108 Q78 108 76 95 L20 95 Z" fill="var(--card-2)" stroke="var(--line)" stroke-width="2"/>
+          <circle cx="93" cy="98" r="15" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="238" cy="98" r="15" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+          <path d="M113 50 Q126 36 163 36 L198 50 Z" fill="var(--accent-soft)"/>
+        </svg>
+        <div class="tag"><span>Hilux SW4 · 2023</span><b>R$ 219.900</b></div>
+      </div>
+      <div class="hv-card hv-chat">
+        <div class="bubble"><span class="dot"></span>Vocês ainda têm a Hilux?</div>
+        <div class="bubble me">Temos sim! Vai financiar ou à vista?</div>
+      </div>
+      <div class="hv-card hv-stat">
+        <div class="lbl">Leads na semana</div>
+        <div class="num">+186</div>
+        <div class="spark">
+          <i style="height:30%;animation-delay:.1s"></i><i style="height:45%;animation-delay:.2s"></i>
+          <i style="height:38%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i>
+          <i style="height:52%;animation-delay:.5s"></i><i style="height:78%;animation-delay:.6s"></i>
+          <i style="height:100%;animation-delay:.7s"></i>
+        </div>
+      </div>
+      <div class="hv-card hv-ping">
+        <div class="row"><span class="ping-dot"></span> Novo lead qualificado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="problema">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">O DIAGNÓSTICO</div>
+    <h2 class="title reveal">Não é falta de lead. Muitas vezes é falta de estrutura.</h2>
+    <div class="problem-grid stagger">
+      <div class="p-card reveal" style="--i:0"><div class="n">01</div><p>Lead demorou para ser atendido</p></div>
+      <div class="p-card reveal" style="--i:1"><div class="n">02</div><p>Cliente perguntou e não recebeu follow-up</p></div>
+      <div class="p-card reveal" style="--i:2"><div class="n">03</div><p>Vendedor esqueceu de retornar</p></div>
+      <div class="p-card reveal" style="--i:3"><div class="n">04</div><p>Cliente não encontrou o veículo certo</p></div>
+      <div class="p-card reveal" style="--i:4"><div class="n">05</div><p>Lead antigo nunca foi reativado</p></div>
+      <div class="p-card reveal" style="--i:5"><div class="n">06</div><p>Gestão não sabe onde as oportunidades estão sendo perdidas</p></div>
+    </div>
+    <div class="impact-line reveal">Cada conversa esquecida pode ser <span class="hl">uma venda que nunca aconteceu.</span></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="solucao">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">A SOLUÇÃO</div>
+    <h2 class="title reveal">Um ecossistema digital pensado para a Grid Veículos.</h2>
+    <p class="desc reveal">Todas as partes conversam entre si — do primeiro clique até a assinatura do contrato.</p>
+    <div class="flow" id="solFlow">
+      <div class="node">Tráfego</div><div class="seg"><i></i></div>
+      <div class="node">Site</div><div class="seg"><i></i></div>
+      <div class="node">WhatsApp</div><div class="seg"><i></i></div>
+      <div class="node">Agente IA</div><div class="seg"><i></i></div>
+      <div class="node">Qualificação</div><div class="seg"><i></i></div>
+      <div class="node">Vendedor</div><div class="seg"><i></i></div>
+      <div class="node">Test-drive</div><div class="seg"><i></i></div>
+      <div class="node">Proposta</div><div class="seg"><i></i></div>
+      <div class="node">Venda</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="site">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">VITRINE DIGITAL</div>
+    <h2 class="title reveal">Uma vitrine digital criada para vender.</h2>
+    <p class="desc reveal">Estoque completo, busca inteligente e cada veículo com sua própria página — pronta para converter.</p>
+    <div class="device-row">
+      <div class="laptop reveal-l">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="screen">
+          <div class="site-toolbar">
+            <span>Marca ▾</span><span>Modelo ▾</span><span>Preço ▾</span><span>Ano ▾</span>
+          </div>
+          <div class="car-cards stagger" id="carCards">
+            <div class="car-card reveal" style="--i:0"><div class="thumb"></div><b>Hilux SW4</b><span>2023 · 32.000km</span><span class="price">R$ 219.900</span></div>
+            <div class="car-card reveal" style="--i:1"><div class="thumb"></div><b>Corolla XEi</b><span>2022 · 41.000km</span><span class="price">R$ 128.900</span></div>
+            <div class="car-card reveal" style="--i:2"><div class="thumb"></div><b>Compass Limited</b><span>2024 · 12.000km</span><span class="price">R$ 168.500</span></div>
+            <div class="car-card reveal" style="--i:3"><div class="thumb"></div><b>Civic Touring</b><span>2021 · 55.000km</span><span class="price">R$ 139.900</span></div>
+            <div class="car-card reveal" style="--i:4"><div class="thumb"></div><b>Onix Premier</b><span>2023 · 18.000km</span><span class="price">R$ 94.900</span></div>
+            <div class="car-card reveal" style="--i:5"><div class="thumb"></div><b>HB20 Platinum</b><span>2022 · 29.000km</span><span class="price">R$ 86.400</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone reveal-r">
+        <div class="ps">
+          <b style="font-size:.8rem;">Hilux SW4 2023</b>
+          <div style="height:70px;background:linear-gradient(135deg,var(--card-2),var(--line));border-radius:6px;margin:10px 0;"></div>
+          <span style="font-size:.7rem;color:var(--ink-faint);">32.000km · Diesel · Automático</span>
+          <div class="btn-list">
+            <span class="fill">Falar no WhatsApp</span>
+            <span>Tenho interesse</span>
+            <span>Simular financiamento</span>
+            <span>Avaliar meu usado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="ia">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">AGENTE DE IA</div>
+    <h2 class="title reveal">Um atendimento que começa antes mesmo do vendedor.</h2>
+    <div class="wa-wrap">
+      <div class="reveal-l">
+        <div class="wa-phone">
+          <div class="wa-head"><div class="av"></div>Grid Veículos · IA</div>
+          <div class="wa-body" id="waBody">
+            <div class="msg in" style="animation-delay:.2s">Vocês ainda têm aquela Hilux?</div>
+            <div class="msg out" style="animation-delay:1s">Temos sim. Você pretende financiar, pagar à vista ou possui veículo para troca?</div>
+            <div class="msg in" style="animation-delay:1.8s">Tenho um Corolla para dar de entrada.</div>
+            <div class="msg out" style="animation-delay:2.6s">Perfeito. Posso coletar algumas informações para preparar uma avaliação e simulação para você.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="lead-card" id="leadCard">
+          <div class="lc-head"><span>Lead qualificado</span><span class="mono" style="color:var(--ink-faint);">#4471</span></div>
+          <div class="lead-row"><span>Nome</span><b>Carlos</b></div>
+          <div class="lead-row"><span>Interesse</span><b>Hilux SW4</b></div>
+          <div class="lead-row"><span>Veículo para troca</span><b>Sim</b></div>
+          <div class="lead-row"><span>Veículo atual</span><b>Corolla</b></div>
+          <div class="lead-row"><span>Financiamento</span><b>Sim</b></div>
+          <div class="lead-row"><span>Intenção</span><b class="high">Alta</b></div>
+          <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px;">Enviar para vendedor</a>
+        </div>
+        <p class="desc reveal" style="margin-top:20px;font-size:.92rem;">A IA não substitui o vendedor. Ela entrega para ele uma oportunidade muito mais preparada para comprar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recuperacao">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">RECUPERAÇÃO DE LEADS</div>
+    <h2 class="title reveal">O dinheiro pode estar nos leads que vocês já têm.</h2>
+    <div class="recover-bank reveal">
+      <span class="big mono" data-count="1284">0</span>
+      <span style="color:var(--ink-dim);font-size:.95rem;">leads antigos no banco de dados</span>
+    </div>
+    <div class="filter-tags reveal">
+      <span class="on">Interessados em SUV</span><span class="on">Interessados em picape</span>
+      <span>Financiamento</span><span>Veículo para troca</span><span>Sem resposta</span><span>Proposta não concluída</span>
+    </div>
+    <div class="recover-msg reveal">"Olá, João. A Hilux que você estava procurando continua disponível. Gostaria de receber uma nova condição?"</div>
+    <div class="metric-row stagger">
+      <div class="metric reveal" style="--i:0"><div class="arrow-up">↑ ilustrativo</div><div class="num mono" data-count="97">0</div><div class="lbl">Leads reativados</div></div>
+      <div class="metric reveal" style="--i:1"><div class="arrow-up">↑ ilustrativo</div><div class="num mono" data-count="63">0</div><div class="lbl">Conversas recuperadas</div></div>
+      <div class="metric reveal" style="--i:2"><div class="arrow-up">↑ ilustrativo</div><div class="num mono" data-count="41">0</div><div class="lbl">Visitas agendadas</div></div>
+      <div class="metric reveal" style="--i:3"><div class="arrow-up">↑ ilustrativo</div><div class="num mono" data-count="22">0</div><div class="lbl">Oportunidades</div></div>
+    </div>
+    <p class="illustrative-note reveal">Números ilustrativos, apresentados apenas para demonstrar o potencial da solução — não são resultados reais.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="avaliacao">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">AVALIAÇÃO DE USADO</div>
+    <h2 class="title reveal">Transforme quem quer trocar de carro em uma oportunidade qualificada.</h2>
+    <div class="form-grid">
+      <div class="form-card reveal-l">
+        <h4>Qual veículo você possui?</h4>
+        <div class="field-row"><div class="field">Marca</div><div class="field">Modelo</div></div>
+        <div class="field-row"><div class="field">Ano</div><div class="field">Versão</div></div>
+        <div class="field-row"><div class="field" style="grid-column:1/-1;">Quilometragem</div></div>
+        <div class="field-row"><div class="field upload">Upload de fotos</div></div>
+        <h4 style="margin-top:20px;">Qual veículo da Grid você deseja?</h4>
+        <div class="field-row"><div class="field" style="grid-column:1/-1;">Compass Limited 2025</div></div>
+        <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">Solicitar avaliação</a>
+      </div>
+      <div class="result-card reveal-r">
+        <div class="eyebrow" style="margin-bottom:0;">LEAD RECEBIDO</div>
+        <div class="swap">
+          <div class="car"><b>Corolla 2021</b><span>Veículo atual</span></div>
+          <div class="arrow">→</div>
+          <div class="car"><b>Compass 2025</b><span>Deseja comprar</span></div>
+        </div>
+        <div class="lead-row"><span>Pretende financiar diferença</span><b class="high">Sim</b></div>
+        <div class="lead-row"><span>Prioridade de contato</span><b class="high">Alta</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">DADOS</div>
+    <h2 class="title reveal">Dados para entender o que realmente está acontecendo.</h2>
+    <div class="dash reveal" id="dashBox">
+      <div class="dash-top">
+        <div class="kpi"><div class="num mono" data-count="47">0</div><div class="lbl">Leads hoje</div></div>
+        <div class="kpi"><div class="num mono" data-count="286">0</div><div class="lbl">Leads na semana</div></div>
+        <div class="kpi"><div class="num mono" data-count="198">0</div><div class="lbl">Conversas iniciadas</div></div>
+        <div class="kpi"><div class="num mono" data-count="68">0</div><div class="lbl">Test-drives</div></div>
+        <div class="kpi"><div class="num mono" data-count="31">0</div><div class="lbl">Propostas</div></div>
+        <div class="kpi"><div class="num mono" data-count="18">0</div><div class="lbl">Vendas</div></div>
+      </div>
+      <div class="dash-mid">
+        <div class="chart-box">
+          <h5>Leads por semana</h5>
+          <div class="bars" id="dashBars">
+            <i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i>
+            <i style="height:68%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h5>Veículos mais procurados</h5>
+          <div class="rank-list" id="rankList">
+            <div class="r"><span>Hilux</span><div class="track"><i style="--w:100%"></i></div></div>
+            <div class="r"><span>Corolla</span><div class="track"><i style="--w:82%"></i></div></div>
+            <div class="r"><span>Compass</span><div class="track"><i style="--w:71%"></i></div></div>
+            <div class="r"><span>SW4</span><div class="track"><i style="--w:58%"></i></div></div>
+            <div class="r"><span>Civic</span><div class="track"><i style="--w:44%"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel" id="dashFunnel">
+        <div class="f-row" style="--w:100%"><span class="lbl">Visitantes</span><div class="track"><i></i></div><span class="val mono">1.240</span></div>
+        <div class="f-row" style="--w:76%"><span class="lbl">Leads</span><div class="track"><i></i></div><span class="val mono">286</span></div>
+        <div class="f-row" style="--w:58%"><span class="lbl">Qualificados</span><div class="track"><i></i></div><span class="val mono">142</span></div>
+        <div class="f-row" style="--w:38%"><span class="lbl">Visitas</span><div class="track"><i></i></div><span class="val mono">68</span></div>
+        <div class="f-row" style="--w:22%"><span class="lbl">Propostas</span><div class="track"><i></i></div><span class="val mono">31</span></div>
+        <div class="f-row" style="--w:12%"><span class="lbl">Vendas</span><div class="track"><i></i></div><span class="val mono">18</span></div>
+      </div>
+      <p class="demo-note">Dados demonstrativos apenas para visualização da solução.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="origem">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">ORIGEM DOS LEADS</div>
+    <h2 class="title reveal">Descubra de onde vêm as oportunidades.</h2>
+    <div class="origin-wrap">
+      <div class="donut reveal" id="donutChart"></div>
+      <div class="origin-legend reveal-r">
+        <div class="o-item"><div class="left"><span class="sw" style="background:var(--accent)"></span>Instagram</div><div class="stats"><span>412 leads</span><span>18% conv.</span></div></div>
+        <div class="o-item"><div class="left"><span class="sw" style="background:#8a7a5c"></span>Google</div><div class="stats"><span>287 leads</span><span>24% conv.</span></div></div>
+        <div class="o-item"><div class="left"><span class="sw" style="background:#6c7078"></span>Meta Ads</div><div class="stats"><span>201 leads</span><span>15% conv.</span></div></div>
+        <div class="o-item"><div class="left"><span class="sw" style="background:#4a4e55"></span>Google Ads</div><div class="stats"><span>166 leads</span><span>21% conv.</span></div></div>
+        <div class="o-item"><div class="left"><span class="sw" style="background:#363940"></span>Indicação</div><div class="stats"><span>124 leads</span><span>33% conv.</span></div></div>
+        <div class="o-item"><div class="left"><span class="sw" style="background:#26282d"></span>WhatsApp direto</div><div class="stats"><span>90 leads</span><span>29% conv.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="seo">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">SEO</div>
+    <h2 class="title reveal">Estar presente quando alguém procurar pelo próximo carro.</h2>
+    <div class="search-mock reveal" id="searchMock">
+      <div class="search-bar"><span class="dot"></span><span id="searchText"></span><span class="cursor"></span></div>
+      <div class="result" id="r1"><div class="url">www.exemplo.com.br</div><div class="rtitle">Concessionária de Seminovos</div><div class="rdesc">Confira nosso estoque completo...</div></div>
+      <div class="result grid-result" id="r2"><div class="url">gridveiculos.com.br</div><div class="rtitle">Grid Veículos — Hilux Seminova em São Paulo</div><div class="rdesc">Estoque atualizado, financiamento facilitado e avaliação do seu usado.</div></div>
+      <div class="result" id="r3"><div class="url">www.outraloja.com.br</div><div class="rtitle">Loja de Carros Usados</div><div class="rdesc">Os melhores preços da região...</div></div>
+    </div>
+    <p class="desc reveal" style="text-align:center;margin:26px auto 0;">SEO transforma intenção de busca em oportunidade comercial.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="automacoes">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">AUTOMAÇÕES</div>
+    <h2 class="title reveal">Cada etapa pode gerar automaticamente a próxima.</h2>
+    <div class="auto-grid stagger" id="autoGrid">
+      <div class="auto-card reveal" style="--i:0"><div class="trig">Novo lead</div><div class="arrow-d">↓</div><div class="out">Notificar vendedor</div></div>
+      <div class="auto-card reveal" style="--i:1"><div class="trig">Cliente não respondeu</div><div class="arrow-d">↓</div><div class="out">Follow-up automático</div></div>
+      <div class="auto-card reveal" style="--i:2"><div class="trig">Test-drive marcado</div><div class="arrow-d">↓</div><div class="out">Lembrete automático</div></div>
+      <div class="auto-card reveal" style="--i:3"><div class="trig">Proposta enviada</div><div class="arrow-d">↓</div><div class="out">Follow-up</div></div>
+      <div class="auto-card reveal" style="--i:4"><div class="trig">Venda realizada</div><div class="arrow-d">↓</div><div class="out">Pós-venda</div></div>
+      <div class="auto-card reveal" style="--i:5"><div class="trig">Cliente antigo</div><div class="arrow-d">↓</div><div class="out">Campanha de reativação</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="funil">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">VISÃO DO FUNIL</div>
+    <h2 class="title reveal">Da primeira visualização ao fechamento.</h2>
+    <div class="hfunnel" id="hfunnel">
+      <div class="hf-node"><div class="dot2"></div><span>Anúncio</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Veículo</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Site</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>WhatsApp</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>IA</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Vendedor</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Test-drive</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Proposta</span></div>
+      <div class="hf-line"><i></i></div>
+      <div class="hf-node"><div class="dot2"></div><span>Venda</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="indicators">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">O CONCEITO</div>
+    <h2 class="title reveal" style="color:inherit;">Benefícios da estrutura, não promessas soltas.</h2>
+    <div class="ind-grid">
+      <div class="ind reveal"><div class="num mono">24/7</div><div class="lbl">Atendimento inicial</div></div>
+      <div class="ind reveal"><div class="num mono">100%</div><div class="lbl">Leads organizados</div></div>
+      <div class="ind reveal"><div class="num mono">1</div><div class="lbl">Ecossistema conectado</div></div>
+      <div class="ind reveal"><div class="num mono">0</div><div class="lbl">Lead sem acompanhamento</div></div>
+    </div>
+    <p class="conceptual-note reveal">Benefícios conceituais da solução proposta — não resultados já obtidos pela Grid Veículos.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="vanguard-grid">
+  <div class="wrap" style="text-align:center;">
+    <h2 class="title reveal" style="margin:0 auto 20px;max-width:26ch;">A Grid já vende veículos.<br>A Vanguard constrói a tecnologia para potencializar esse processo.</h2>
+    <p class="desc reveal" style="margin:0 auto;">Nosso objetivo não é simplesmente entregar um novo site. É conectar aquisição, atendimento, automação, inteligência artificial e dados em uma única estrutura comercial.</p>
+    <div class="equation">
+      <div class="eq-row reveal">
+        <div class="eq-pill">Grid Veículos</div><div class="eq-sym">+</div><div class="eq-pill accent">Vanguard Digital</div>
+      </div>
+      <div class="eq-down reveal">↓</div>
+      <div class="eq-stack reveal">
+        <span>Tecnologia</span><span>Automação</span><span>IA</span><span>Dados</span>
+      </div>
+      <div class="eq-down reveal">↓</div>
+      <div class="eq-final reveal">Mais oportunidades</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="kicker eyebrow reveal">ROADMAP</div>
+    <h2 class="title reveal">Como podemos construir isso.</h2>
+    <div class="timeline stagger" id="timeline">
+      <div class="tl-item reveal" style="--i:0"><div class="step">01</div><div><h4>Mapeamento</h4><p>Entender operação, estoque, atendimento e processo comercial.</p></div></div>
+      <div class="tl-item reveal" style="--i:1"><div class="step">02</div><div><h4>Estrutura Digital</h4><p>Site, páginas de veículos e integrações.</p></div></div>
+      <div class="tl-item reveal" style="--i:2"><div class="step">03</div><div><h4>Automação</h4><p>WhatsApp, IA e follow-ups.</p></div></div>
+      <div class="tl-item reveal" style="--i:3"><div class="step">04</div><div><h4>Inteligência</h4><p>CRM, dashboards e tracking.</p></div></div>
+      <div class="tl-item reveal" style="--i:4"><div class="step">05</div><div><h4>Escala</h4><p>SEO, campanhas e otimização contínua.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="final">
+  <div class="wrap">
+    <h2 class="reveal disp" style="text-transform:none;font-weight:800;">E se cada lead da Grid recebesse o acompanhamento certo?</h2>
+    <p class="lead2 reveal">A tecnologia não vende o carro sozinha. Ela garante que nenhuma oportunidade seja esquecida antes que o vendedor tenha a chance de fechar.</p>
+    <a class="btn btn-primary reveal" style="font-size:1.02rem;padding:18px 34px;" href="#nav">Vamos construir a próxima fase digital da Grid Veículos</a>
+    <div class="final-brand reveal">VANGUARD DIGITAL × GRID VEÍCULOS</div>
+    <div class="final-tag reveal">Tecnologia aplicada a vendas.</div>
+  </div>
+</section>
+
+<footer>Proposta digital preparada pela Vanguard Digital para Grid Veículos — conteúdo demonstrativo para reunião comercial.</footer>
+
+<script>
+(function(){
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY > 20); }, {passive:true});
+
+  // generic reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.stagger').forEach(el=>io.observe(el));
+
+  // counters
+  function animateCount(el){
+    const target = parseInt(el.getAttribute('data-count'),10);
+    const dur = 1400; const start = performance.now();
+    function step(t){
+      const p = Math.min(1,(t-start)/dur);
+      const eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(target*eased).toLocaleString('pt-BR');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  counters.forEach(el=>cio.observe(el));
+
+  // generic "on" trigger for chart-like elements
+  function onceVisible(sel, cls){
+    document.querySelectorAll(sel).forEach(el=>{
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ el.classList.add(cls||'on'); obs.unobserve(el); }
+        });
+      }, {threshold:0.35});
+      obs.observe(el);
+    });
+  }
+  onceVisible('#dashBars');
+  onceVisible('#rankList');
+  onceVisible('#donutChart');
+  document.querySelectorAll('#dashFunnel .f-row').forEach(el=>{
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ el.classList.add('on'); obs.unobserve(el);} });
+    },{threshold:0.4});
+    obs.observe(el);
+  });
+
+  // solution flow lights up sequentially
+  (function(){
+    const flow = document.getElementById('solFlow');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const nodes = flow.querySelectorAll('.node');
+          const segs = flow.querySelectorAll('.seg');
+          nodes.forEach((n,i)=> setTimeout(()=>n.classList.add('on'), i*180));
+          segs.forEach((s,i)=> setTimeout(()=>s.classList.add('on'), i*180+90));
+          obs.unobserve(flow);
+        }
+      });
+    },{threshold:0.3});
+    obs.observe(flow);
+  })();
+
+  // horizontal funnel sequential
+  (function(){
+    const hf = document.getElementById('hfunnel');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const nodes = hf.querySelectorAll('.hf-node');
+          const lines = hf.querySelectorAll('.hf-line');
+          nodes.forEach((n,i)=> setTimeout(()=>n.classList.add('on'), i*150));
+          lines.forEach((l,i)=> setTimeout(()=>l.classList.add('on'), i*150+80));
+          obs.unobserve(hf);
+        }
+      });
+    },{threshold:0.2});
+    obs.observe(hf);
+  })();
+
+  // automations cards light up sequentially
+  (function(){
+    const grid = document.getElementById('autoGrid');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          grid.querySelectorAll('.auto-card').forEach((c,i)=> setTimeout(()=>c.classList.add('on'), i*160));
+          obs.unobserve(grid);
+        }
+      });
+    },{threshold:0.3});
+    obs.observe(grid);
+  })();
+
+  // SEO search typing + results
+  (function(){
+    const box = document.getElementById('searchMock');
+    const textEl = document.getElementById('searchText');
+    const queries = ["Hilux seminova em São Paulo","Corolla usado em São Paulo","carros financiados em São Paulo","concessionária de seminovos em São Paulo"];
+    let played = false;
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting && !played){
+          played = true;
+          const q = queries[0];
+          let i=0;
+          const typer = setInterval(()=>{
+            textEl.textContent = q.slice(0,i);
+            i++;
+            if(i>q.length){
+              clearInterval(typer);
+              setTimeout(()=>document.getElementById('r1').classList.add('on'), 200);
+              setTimeout(()=>document.getElementById('r2').classList.add('on'), 500);
+              setTimeout(()=>document.getElementById('r3').classList.add('on'), 800);
+            }
+          }, 45);
+          obs.unobserve(box);
+        }
+      });
+    },{threshold:0.4});
+    obs.observe(box);
+  })();
+
+  // filter tags toggle demo
+  (function(){
+    const tags = document.querySelectorAll('.filter-tags span');
+    tags.forEach(t=> t.addEventListener('click', ()=> t.classList.toggle('on')));
+  })();
+})();
+</script>
